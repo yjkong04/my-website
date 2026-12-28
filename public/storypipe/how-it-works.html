@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="/storypipe/" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>How Storypipe works | Yejin Kong</title>
+  <meta name="description" content="How Storypipe gets from a raw recording to a posted video, and the choices behind it." />
+  <link rel="canonical" href="https://yjkong.com/storypipe/how-it-works.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yjkong.com/storypipe/how-it-works.html" />
+  <meta property="og:title" content="How Storypipe works | Yejin Kong" />
+  <meta property="og:description" content="How Storypipe gets from a raw recording to a posted video, and the choices behind it." />
+  <meta property="og:image" content="https://yjkong.com/projects/storypipe.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Storypipe</h1>
+      <p class="bio">How Storypipe gets from a raw recording to a posted video, and the choices behind it.</p>
+      <p class="links"><a href="https://github.com/jlee31/content-pipeline" target="_blank" rel="noopener noreferrer">github</a></p>
+    </header>
+    <nav class="tabs" aria-label="Storypipe pages">
+      <a href="index.html">what makes a clip travel</a>
+      <a href="how-it-works.html" aria-current="page">how it works</a>
+    </nav>
+
+    <section class="section">
+      <h2>the pipeline</h2>
+      <figure class="diagram">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/pipeline-mobile.png" width="720" height="2718" />
+          <img src="assets/pipeline.png" alt="How Storypipe works in four steps. 1, Record: hours of raw gameplay go in. 2, Find: signal processing and vision models score every candidate moment. 3, Edit: an AI agent trims the clip and writes the caption, and code renders it vertical. 4, Review and post: a person approves each video in Storydesk, then posts it to YouTube, TikTok or Instagram." width="1720" height="617" />
+        </picture>
+      </figure>
+      <p class="caption">Every stage writes files under <code>work/&lt;id&gt;/</code>, so any step can be re-run on its own.</p>
+    </section>
+
+    <section class="section">
+      <h2>one clip, start to finish</h2>
+      <div class="ba">
+        <figure>
+          <img src="assets/before-106.jpg" alt="Raw 16:9 gameplay frame: a red car flipping onto its roof at a construction site" width="1280" height="720" />
+          <figcaption><span class="k">before</span> raw OBS recording, 1920×1080, 2:55:00 long</figcaption>
+        </figure>
+        <div class="arrow" aria-hidden="true">→</div>
+        <figure class="after">
+          <img src="assets/after-106.jpg" alt="Rendered 9:16 clip of the same moment with a tweet-style caption reading 'when you miss the turn'" width="720" height="1280" />
+          <figcaption><span class="k">after</span> rendered 1080×1920 clip, 12.0s</figcaption>
+        </figure>
+      </div>
+      <ul class="callouts">
+        <li><span class="k">found</span> the moment came from the scan and rubric scoring of the full recording, near 1:58.</li>
+        <li><span class="k">trimmed</span> cut to 12 seconds around the payoff (118.0s–130.0s of the source).</li>
+        <li><span class="k">reframed</span> the 16:9 frame is cover-cropped to a vertical 9:16 canvas.</li>
+        <li><span class="k">captioned</span> a tweet-style caption card, “when you miss the turn”, is drawn with Pillow and overlaid.</li>
+        <li><span class="k">packaged</span> saved with a thumbnail and a post caption plus hashtags, ready for review.</li>
+      </ul>
+      <p class="caption">The name and like counts on the tweet-style card are drawn as part of the joke. They are not real engagement.</p>
+    </section>
+
+    <section class="section">
+      <h2>how it was built</h2>
+      <ul class="callouts wide-k">
+        <li><span class="k">cheap checks first</span> Loudness and motion are measured across the whole recording using tiny 64×36 frames. The vision model then judges sheets of stills from candidate moments, not the full video.</li>
+        <li><span class="k">scores you can check</span> The model scores five criteria and gives a reason for each moment. If a batch comes back with a moment missing, it is asked again.</li>
+        <li><span class="k">no single AI provider</span> The same jobs run on Claude Code or Codex. If one hits its usage limit, the work moves to OpenRouter.</li>
+        <li><span class="k">a person decides</span> Clips wait in Storydesk, a Mac app with a Go server, where someone watches each one before it is posted.</li>
+        <li><span class="k">learns from results</span> Storydesk pulls YouTube stats, and a separate study of breakout Shorts updates the caption formats.</li>
+        <li><span class="k">tested on every change</span> A hook runs the Python and Go test suites whenever a coding agent finishes, and sends the work back if they fail.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>built with</h2>
+      <ul class="callouts wide-k">
+        <li><span class="k">finding moments</span> Python, NumPy, OpenCV, CLIP, Whisper</li>
+        <li><span class="k">writing and editing</span> Claude Code or Codex, ffmpeg, Pillow</li>
+        <li><span class="k">review app</span> Go, JavaScript, Swift, SQLite</li>
+        <li><span class="k">posting</span> YouTube, TikTok and Instagram APIs</li>
+      </ul>
+    </section>
+
+    <footer class="footer">Storypipe is the pipeline. Storydesk is the app used to review its videos.<br /><a href="https://yjkong.com/">← yjkong.com</a></footer>
+  </div>
+</body>
+</html>
