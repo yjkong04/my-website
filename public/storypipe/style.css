@@ -273,3 +273,22 @@ td.n, th.n { text-align: right; padding-right: 0; white-space: nowrap; font-vari
   .wide-k li { grid-template-columns: 1fr; gap: 2px; }
   .hide-s { display: none; }
 }
+
+/* from footage to views */
+.funnel { margin: 4px 0 24px; }
+.fr { margin-bottom: 26px; }
+.fr svg { display: block; width: 100%; height: auto; }
+.fr:first-child svg { height: 72px; }
+.fr:nth-child(2) svg, .fr:nth-child(3) svg { height: 26px; }
+.fn { margin: 0 0 8px; font-size: 15px; color: #444; }
+.fn b { margin-right: 4px; font: 600 24px "Space Grotesk", sans-serif; color: #222; }
+.fth { display: grid; gap: 10px; }
+.fth img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid #e3e3e3; box-sizing: border-box; }
+.four { grid-template-columns: repeat(4, 1fr); max-width: 566px; margin-top: 12px; }
+.six { grid-template-columns: repeat(6, 1fr); }
+.stats.end { margin-bottom: 12px; padding-top: 18px; border-top: 1px solid #ddd; }
+.demo { display: block; width: 100%; height: auto; border: 1px solid #e3e3e3; box-sizing: border-box; }
+@media (max-width: 560px) {
+  .six { grid-template-columns: repeat(3, 1fr); }
+}
+.fr:nth-child(4) { padding-top: 22px; border-top: 1px solid #ddd; }
