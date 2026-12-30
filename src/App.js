@@ -10,8 +10,8 @@ const NAME = "Yejin Kong";
 const BIO = `
   I'm a fourth-year student at the University of Toronto studying Genome Biology and Sociology. 
   I started as a pre-med aiming to become an ophthalmologist because of how granular and detailed our eyes are. As I saw how quickly AI was developing, I had 
-  the opportunity to join a medtech startup. Right now I'm using CUDA architecture to train a nurse dictation tool
-  that automates charting to monitor neonates using computer vision and CNNs. 
+  the opportunity to join a medtech startup. Right now I'm training models on GPUs with CUDA. One is a nurse dictation tool
+  that automates charting. The others use computer vision and CNNs to monitor neonates.
 `;
 
 const LINKS = [
