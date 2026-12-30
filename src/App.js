@@ -60,6 +60,14 @@ const PROJECTS = [
       { label: "repo", href: "https://github.com/jlee31/content-pipeline" },
     ],
   },
+  {
+    title: "Stockdesk",
+    summary: "Every night, Claude reviews a stock watchlist and proposes paper trades with cited sources. I approve or reject each one, and both of us are scored against the S&P 500.",
+    image: "/projects/stock-desk.jpg",
+    links: [
+      { label: "repo", href: "https://github.com/yjkong04/stock-desk" },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------
