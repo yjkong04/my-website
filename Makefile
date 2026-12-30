@@ -1,12 +1,13 @@
 # Local CI gates for yjkong.com. Agents: run `make ci` before `git push`.
+SHELL := /bin/bash
 .PHONY: check ci
 
 # Fail closed if production output is missing/empty, or if tests ran zero cases.
 check:
 	@set -euo pipefail; \
 	echo "check: tests"; \
-	CI=true npm test -- --watchAll=false --coverage=false | tee /tmp/my-website-test.log; \
-	if ! grep -Eq 'Tests:[[:space:]]+[1-9][0-9]* total' /tmp/my-website-test.log; then \
+	CI=true npm test -- --watchAll=false --coverage=false 2>&1 | tee /tmp/my-website-test.log; \
+	if ! grep -Eq 'Tests:[[:space:]]+.*[1-9][0-9]*[[:space:]]+total' /tmp/my-website-test.log; then \
 		echo "check: zero-work guard — no tests ran" >&2; \
 		exit 1; \
 	fi; \
